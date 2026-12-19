@@ -1,0 +1,1016 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BUAT ABANGGG</title>
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ========================================
+           GLOBAL RESET
+        ======================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --blue: #0e7cc7;
+            --light-blue: #a9e0ff;
+            --dark-blue: #155b91;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(
+                180deg,
+                #d9f3ff 0%,
+                #8fd3ff 35%,
+                #4fa8e8 70%,
+                #1d6fb8 100%
+            );
+
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ========================================
+           OCEAN BACKGROUND DECORATION
+        ======================================== */
+
+        .ocean-bg {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .ocean {
+            position: absolute;
+            bottom: -100px;
+            opacity: 0.4;
+            animation: floatOcean linear infinite;
+        }
+
+        @keyframes floatOcean {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.4;
+            }
+
+            100% {
+                transform: translateY(-120vh) rotate(30deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========================================
+           PAGE NAVIGATION
+        ======================================== */
+
+        .page {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            padding: 35px 18px;
+
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+
+            text-align: center;
+            z-index: 10;
+
+            opacity: 0;
+            transform: translateY(25px);
+
+            transition:
+                opacity 0.5s ease,
+                transform 0.5s ease;
+
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        .page.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .page::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .page::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+        }
+
+        /* ========================================
+           MAIN CARD
+        ======================================== */
+
+        .card {
+            width: 100%;
+            max-width: 430px;
+
+            padding: 30px 25px;
+
+            background: rgba(255, 255, 255, 0.17);
+
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 25px;
+
+            box-shadow: 0 15px 40px rgba(0, 50, 100, 0.15);
+
+            margin: auto;
+        }
+
+        /* ========================================
+           TYPOGRAPHY
+        ======================================== */
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1.3;
+            margin-bottom: 15px;
+
+            text-shadow: 0 3px 15px rgba(0, 60, 110, 0.15);
+        }
+
+        .subtitle {
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 12px;
+        }
+
+        .text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 2.1;
+            color: white;
+            text-align: left;
+        }
+
+        .text p {
+            margin-bottom: 18px;
+        }
+
+        .text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .center-text {
+            text-align: center;
+        }
+
+        /* ========================================
+           IMAGE
+        ======================================== */
+
+        .img-box {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .img-box img {
+            width: 155px;
+            height: 155px;
+            object-fit: cover;
+
+            border-radius: 22px;
+            padding: 7px;
+
+            background: white;
+
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+        }
+
+        /* ========================================
+           DECORATION
+        ======================================== */
+
+        .heart {
+            font-size: 55px;
+            margin-bottom: 12px;
+            animation: heartbeat 1.7s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.12);
+            }
+        }
+
+        .divider {
+            width: 65px;
+            height: 3px;
+
+            background: rgba(255, 255, 255, 0.8);
+
+            border-radius: 10px;
+            margin: 20px auto;
+        }
+
+        .page-label {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+        }
+
+        /* ========================================
+           LETTER CARD
+        ======================================== */
+
+        .letter {
+            width: 100%;
+            max-width: 430px;
+
+            padding: 28px 25px;
+
+            background: rgba(255, 255, 255, 0.18);
+
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 24px;
+
+            box-shadow: 0 15px 35px rgba(0, 50, 100, 0.15);
+
+            margin: auto;
+            text-align: left;
+        }
+
+        .letter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 31px;
+            font-weight: 700;
+            text-align: center;
+            color: white;
+            margin-bottom: 22px;
+        }
+
+        .letter-content {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 2.15;
+            color: white;
+            text-align: left;
+        }
+
+        .letter-content p {
+            margin-bottom: 19px;
+        }
+
+        .letter-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ========================================
+           BUTTON
+        ======================================== */
+
+        button {
+            border: none;
+
+            padding: 13px 27px;
+            border-radius: 15px;
+
+            background: var(--blue);
+            color: white;
+
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            box-shadow: 0 8px 20px rgba(0, 60, 110, 0.2);
+
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #0964a3;
+            transform: translateY(-3px);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        button:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 4px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        /* ========================================
+           MUSIC BUTTON
+        ======================================== */
+
+        .music-btn {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+
+            z-index: 30;
+
+            width: 42px;
+            height: 42px;
+
+            padding: 0;
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 18px;
+        }
+
+        /* ========================================
+           OCEAN WAVES
+        ======================================== */
+
+        .wave {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+
+            width: 200%;
+            height: 110px;
+
+            background: rgba(255, 255, 255, 0.15);
+
+            border-radius: 45%;
+
+            animation: waveMove 12s linear infinite;
+
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .wave2 {
+            height: 85px;
+            opacity: 0.45;
+            animation-duration: 18s;
+        }
+
+        @keyframes waveMove {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ========================================
+           MOBILE RESPONSIVE
+        ======================================== */
+
+        @media (max-width: 480px) {
+
+            .page {
+                padding: 65px 15px 25px;
+            }
+
+            .card {
+                padding: 25px 20px;
+            }
+
+            .title {
+                font-size: 2.8rem;
+            }
+
+            .text,
+            .letter-content {
+                font-size: 12.5px;
+                line-height: 2.05;
+            }
+
+            .letter {
+                padding: 25px 20px;
+            }
+
+            .letter-title {
+                font-size: 29px;
+            }
+
+            .img-box img {
+                width: 145px;
+                height: 145px;
+            }
+
+            button {
+                font-size: 12px;
+                padding: 12px 23px;
+            }
+        }
+
+        /* ========================================
+           REDUCED MOTION
+        ======================================== */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================================
+         BACKGROUND MUSIC
+    ======================================== -->
+
+    <audio id="bgm" loop preload="auto">
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <button
+        class="music-btn"
+        id="musicBtn"
+        onclick="toggleMusic()"
+        aria-label="Toggle music"
+        title="Play / Pause Music"
+    >
+        ♪
+    </button>
+
+    <!-- ========================================
+         OCEAN DECORATION
+    ======================================== -->
+
+    <div class="ocean-bg" id="ocean"></div>
+
+
+    <!-- ========================================
+         PAGE 1 : OPENING
+    ======================================== -->
+
+    <div class="page active" id="page1">
+
+        <div class="card">
+
+            <div class="subtitle">
+                A Little Letter For You
+            </div>
+
+            <div class="img-box">
+                <img src="icon1.gif" alt="Opening">
+            </div>
+
+            <p class="text center-text">
+                hallo sayangku cintaku duniakuuu 🩷
+            </p>
+
+            <div class="btn-group">
+                <button onclick="showPage('page2')">
+                    Open My Letter 💌
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         PAGE 2 : FIRST LETTER
+    ======================================== -->
+
+    <div class="page" id="page2">
+
+        <div class="card">
+
+            <div class="img-box">
+                <img src="icon2.webp" alt="Opening">
+            </div>
+
+            <h1 class="title">
+                Dear Abang...
+            </h1>
+
+            <div class="text">
+
+                <p>
+                    abang, pertama-tama adek mau bilang makasi banyak udah ada di hidup adek, makasi udah jadi orang yang ngasi warna baru di hidup adek.
+                </p>
+
+                <p>
+                    Jujur adek ga nyangka bakal sampe sejauh ini sama abang, diawali dari DM TikTok FYP curhat kebodohan masing-masing sampai sekarang kita yang kek orang konyol hahaha.
+                </p>
+
+            </div>
+
+            <div class="btn-group">
+
+                <button
+                    class="btn-secondary"
+                    onclick="showPage('page1')"
+                >
+                    ← Back
+                </button>
+
+                <button onclick="showPage('page3')">
+                    Next →
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         PAGE 3 : APOLOGY
+    ======================================== -->
+
+    <div class="page" id="page3">
+
+        <div class="card">
+
+            <div class="img-box">
+                <img src="icon9.webp" alt="Opening">
+            </div>
+
+            <div class="text">
+
+                <p>
+                    Maap ya yang, adek belum ngasi apapun buat abang, maap kalau abang ngerasa effort adek belum ngalahin mantan abang, tapi adek berusaha biar ga nambahin trauma abang.
+                </p>
+
+                <p>
+                    Maap ya selama ini banyak ngambek, mana adek cemburuan lagi wkwk, cemburunya marah-marah mulu kek orang kelebihan garam, pantes lah tensiku tinggi mulu, abang juga salah satu pemicu tertingginya😚,Becanda ya sayang, jangan dimasukkin ke hati, ke ginjal aja hihi.
+                </p>
+
+            </div>
+
+            <div class="btn-group">
+
+                <button
+                    class="btn-secondary"
+                    onclick="showPage('page2')"
+                >
+                    ← Back
+                </button>
+
+                <button onclick="showPage('page4')">
+                    Next →
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         PAGE 4 : HEART TO HEART
+    ======================================== -->
+
+    <div class="page" id="page4">
+
+        <div class="letter">
+
+            <div class="img-box">
+                <img src="icon7.webp" alt="Opening">
+            </div>
+
+            <div class="letter-content">
+
+                <p>
+                    Sayang, banyak kali stres akhir-akhir ini ya yang? Sampai abang kena autoimun itu.
+                </p>
+
+                <p>
+                    Kalau adek salah satu penyebabnya, adek minta maaf ya yang, adek buat abang stres terus, kadang juga maksain kehendak adek.
+                </p>
+
+                <p>
+                    Maaf belum bisa jadi pasangan yang baik buat abang.
+                </p>
+
+            </div>
+
+            <center>
+                <button onclick="showPage('page5')">
+                   Next →
+                </button>
+            </center>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         PAGE 5 : HOLIDAY
+    ======================================== -->
+
+    <div class="page" id="page5">
+
+        <div class="letter">
+
+            <div class="img-box">
+                <img src="icon4.webp" alt="Opening">
+            </div>
+
+            <div class="letter-content">
+
+                <p>
+                    Semoga dengan liburan abang sekarang, apalagi mau street food, buat abang happy.
+                </p>
+
+                <p>
+                    Tapi jangan banyak-banyak makan jajanan ga masuk akalnya ya, takut pula abang sakit perut gegara makan hewan idup atau hewan-hewan mengemaskan itu.
+                </p>
+
+                <p>
+                    Boleh request makan cecak idup ga yang, keknya gurih apalagi ekornya pas masih bergoyang 🤣 maap abanggg hahaha.
+                </p>
+
+            </div>
+
+            <center>
+                <button onclick="showPage('page6')">
+                    Next →
+                </button>
+            </center>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         PAGE 6 : THANK YOU
+    ======================================== -->
+
+    <div class="page" id="page6">
+
+        <div class="letter">
+
+            <div class="img-box">
+                <img src="icon10.webp" alt="Opening">
+            </div>
+
+            <div class="letter-content">
+
+                <p>
+                    Semoga liburan abang kali ini buat abang happy, buat abang jadi semangat lagi ngejalanin hidup, buat abang punya spark semangat hidup lebih lama.
+                </p>
+
+                <p>
+                    Adek makasi bangeeettt ngatttt, abang udah bawa suasana dan warna baru buat adek setelah hubungan 10 tahun yang lumayan ribet dan 2 tahun abang yang lumayan complicated.
+                </p>
+
+                <p>
+                    Makasi udah bertahan sejauh ini sayang.
+                </p>
+
+            </div>
+
+            <center>
+                <button onclick="showPage('page7')">
+                    Next →
+                </button>
+            </center>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         PAGE 7 : GOOD NIGHT
+    ======================================== -->
+
+    <div class="page" id="page7">
+
+        <div class="card">
+
+            <div class="img-box">
+                <img src="icon3.webp" alt="Opening">
+            </div>
+
+            <div class="text">
+
+                <p>
+                    Makasi juga udah selalu kabarin ya sayang, hati-hati jalan pulangnya yaaa.
+                </p>
+
+                <p>
+                    Sehat-sehat ya sayang, panjang umur.
+                </p>
+
+                <p>
+                    Goodnite, enjoy ur holiday bby, loveee uuu moreee 🩷 adek bingung mau ngomong apalagi,lagi kerja yanggg takut pula turun air matanya depan pasien di sangkanya adek abis di apain sama abang hahaha.
+                </p>
+
+            </div>
+
+            <div class="btn-group">
+
+                <button
+                    class="btn-secondary"
+                    onclick="showPage('page6')"
+                >
+                    ← Back
+                </button>
+
+                <button onclick="showPage('page8')">
+                    Next →
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         PAGE 8 : CLOSING
+    ======================================== -->
+
+    <div class="page" id="page8">
+
+        <div class="img-box">
+            <img src="icon8.webp" alt="Opening">
+        </div>
+
+        <div class="card">
+
+            <p class="text center-text">
+                udah yaaaa papay abangggg maap bnyak kali ketikanku pasti buat pusing abang yang bacaaaa huuuuuu,lopyuuu🫶🏻🩷
+            </p>
+
+            <div class="btn-group">
+
+                <button
+                    class="btn-secondary"
+                    onclick="showPage('page7')"
+                >
+                    ← Back
+                </button>
+
+                <button onclick="showPage('page1')">
+                    Replay ♡
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ========================================
+         OCEAN WAVES
+    ======================================== -->
+
+    <div class="wave"></div>
+    <div class="wave wave2"></div>
+
+
+    <!-- ========================================
+         JAVASCRIPT
+    ======================================== -->
+
+    <script>
+
+        /* ========================================
+           PAGE NAVIGATION
+        ======================================== */
+
+        function showPage(id) {
+
+            const pages = document.querySelectorAll('.page');
+            const target = document.getElementById(id);
+
+            if (!target) return;
+
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            target.classList.add('active');
+
+            // Reset scroll setiap berpindah halaman
+            target.scrollTop = 0;
+
+        }
+
+
+        /* ========================================
+           BACKGROUND MUSIC
+        ======================================== */
+
+        const music = document.getElementById('bgm');
+        const musicBtn = document.getElementById('musicBtn');
+
+        let musicStarted = false;
+
+        async function startMusic() {
+
+            if (musicStarted) return;
+
+            try {
+
+                await music.play();
+
+                musicStarted = true;
+                musicBtn.innerHTML = '♫';
+
+            } catch (error) {
+
+                console.log('Music membutuhkan interaksi pengguna.');
+
+            }
+
+        }
+
+
+        async function toggleMusic() {
+
+            if (music.paused) {
+
+                try {
+
+                    await music.play();
+
+                    musicStarted = true;
+                    musicBtn.innerHTML = '♫';
+
+                } catch (error) {
+
+                    console.log('Musik gagal diputar:', error);
+
+                }
+
+            } else {
+
+                music.pause();
+
+                musicBtn.innerHTML = '♪';
+
+            }
+
+        }
+
+
+        // Browser membutuhkan interaksi pengguna
+        // sebelum mengizinkan pemutaran musik.
+
+        document.addEventListener(
+            'click',
+            function () {
+                if (!musicStarted) {
+                    startMusic();
+                }
+            },
+            { once: true }
+        );
+
+
+        /* ========================================
+           OCEAN FLOATING EMOJI
+        ======================================== */
+
+        const icons = [
+            '🌊',
+            '🐳',
+            '🐬',
+            '🐠',
+            '🐟',
+            '🐙',
+            '🪼',
+            '🐚',
+            '⭐',
+            '🫧',
+            '💙'
+        ];
+
+        const ocean = document.getElementById('ocean');
+
+        function createOceanDecoration() {
+
+            for (let i = 0; i < 40; i++) {
+
+                const span = document.createElement('span');
+
+                span.className = 'ocean';
+
+                span.innerHTML =
+                    icons[Math.floor(Math.random() * icons.length)];
+
+                span.style.left =
+                    Math.random() * 100 + 'vw';
+
+                span.style.fontSize =
+                    (18 + Math.random() * 22) + 'px';
+
+                span.style.animationDuration =
+                    (8 + Math.random() * 12) + 's';
+
+                span.style.animationDelay =
+                    Math.random() * 10 + 's';
+
+                ocean.appendChild(span);
+
+            }
+
+        }
+
+        createOceanDecoration();
+
+
+        /* ========================================
+           INITIALIZATION
+        ======================================== */
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            showPage('page1');
+
+        });
+
+    </script>
+
+</body>
+</html>
